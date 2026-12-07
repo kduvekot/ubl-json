@@ -10,11 +10,22 @@ generator.
 These are the authoritative input files for the generator.  All JSON schemas
 are derived from these GC files alone; no XSD parsing is required at runtime.
 
+The generator reads the **endorsed** model (`UBL-Endorsed-Entities-2.5.gc`),
+not the full model: per spec Section 5.2, deprecated constructs are not part
+of the JSON binding.  The UBL build derives the endorsed GC from the same
+spreadsheets as the full GC (`gc2endorsed.xsl` in
+[oasis-tcs/ubl](https://github.com/oasis-tcs/ubl)): rows with endorsed
+cardinality `0` are removed (including all rows of a removed ABIE, which drops
+8 document types) and endorsed cardinalities replace the cardinality column.
+The full model (`UBL-Entities-2.5.gc`) is used only by the XML-example
+converter, to recognise deprecated elements and deprecated cardinalities in
+the UBL XML examples.
+
 | File | Rows | Origin | Stable URL (OS) |
 |------|------|--------|---------------------|
 | `UBL-Entities-2.5.gc` | 5 854 | OS distribution archive `mod/` | [UBL-Entities-2.5.gc](https://docs.oasis-open.org/ubl/os-UBL-2.5/mod/UBL-Entities-2.5.gc) |
 | `UBL-Signature-Entities-2.5.gc` | 5 | OS distribution archive `mod/` | [UBL-Signature-Entities-2.5.gc](https://docs.oasis-open.org/ubl/os-UBL-2.5/mod/UBL-Signature-Entities-2.5.gc) |
-| `UBL-Endorsed-Entities-2.5.gc` | 5 854 | OS distribution archive `endorsed/mod/` | [UBL-Endorsed-Entities-2.5.gc](https://docs.oasis-open.org/ubl/os-UBL-2.5/endorsed/mod/UBL-Endorsed-Entities-2.5.gc) |
+| `UBL-Endorsed-Entities-2.5.gc` | 5 575 | OS distribution archive `endorsed/mod/` | [UBL-Endorsed-Entities-2.5.gc](https://docs.oasis-open.org/ubl/os-UBL-2.5/endorsed/mod/UBL-Endorsed-Entities-2.5.gc) |
 | `UBL-Extension-Entities-2.5.gc` | 11 | **Derived** — see below | n/a (no official GC exists) |
 
 ### UBL-Extension-Entities-2.5.gc

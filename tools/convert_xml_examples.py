@@ -154,6 +154,81 @@ def build_deprecated_set():
     return deprecated
 
 
+# Deprecated cardinalities with a migration target, taken from the
+# EndorsedCardinalityRationale column of UBL-Entities-2.5.gc:
+#   Party. Party Name (0..n -> 0..1): "For additional trade names, Doing
+#     Business As, etc., use TradePartyName."
+#   Party. Party Identification (0..n -> 0..1): "A Party should have a single
+#     preferred identifier at most. Use AdditionalPartyIdentification for any
+#     additional party identifiers."
+# The first occurrence stays; further occurrences move to the target, which
+# has the same structure (TradePartyName: PartyName, AdditionalPartyIdentification:
+# PartyIdentification).
+CARDINALITY_MIGRATIONS = {
+    "Party": {
+        "PartyName": "TradePartyName",
+        "PartyIdentification": "AdditionalPartyIdentification",
+    },
+}
+
+
+def build_cardinality_migrations():
+    """Map each element name to its migrations (CARDINALITY_MIGRATIONS).
+
+    Resolves the ABIE type in CARDINALITY_MIGRATIONS to every element that
+    has that type, using the ASBIEs of the endorsed GC (e.g. SenderParty,
+    BuyerCustomerParty/Party → Party).
+
+    Returns:
+        dict mapping element name → {source child name: target child name}
+    """
+    migrations = {abie: dict(rules) for abie, rules in CARDINALITY_MIGRATIONS.items()}
+    gc_path = GC_DIR / "UBL-Endorsed-Entities-2.5.gc"
+    scl = ET.parse(gc_path).getroot().find('SimpleCodeList')
+    for row in scl.findall('Row'):
+        vals = {v.get('ColumnRef'): v.findtext('SimpleValue')
+                for v in row.findall('Value')}
+        if vals.get('ComponentType') != 'ASBIE':
+            continue
+        assoc = (vals.get('AssociatedObjectClass') or '').replace(' ', '')
+        elem_name = (vals.get('ComponentName') or '').replace(' ', '')
+        if assoc in CARDINALITY_MIGRATIONS and elem_name:
+            migrations[elem_name] = dict(CARDINALITY_MIGRATIONS[assoc])
+    return migrations
+
+
+def apply_cardinality_migrations(root, migrations):
+    """Move occurrences beyond the endorsed cardinality to their target element.
+
+    Works on the XML tree before conversion: the 2nd and later occurrences
+    of e.g. PartyName are renamed to TradePartyName and placed after any
+    existing TradePartyName (or after the PartyName that stays).
+
+    Returns:
+        list of "Parent: Source[n] → Target" strings, one per moved element
+    """
+    moves = []
+    for parent in root.iter():
+        rules = migrations.get(local_name(parent.tag))
+        if not rules:
+            continue
+        for source, target in rules.items():
+            matches = [c for c in parent if local_name(c.tag) == source]
+            if len(matches) <= 1:
+                continue
+            extra = matches[1:]
+            existing = [c for c in parent if local_name(c.tag) == target]
+            anchor = existing[-1] if existing else matches[0]
+            for i, elem in enumerate(extra, start=2):
+                ns = elem.tag[:elem.tag.index('}') + 1] if elem.tag.startswith('{') else ''
+                parent.remove(elem)
+                elem.tag = ns + target
+                parent.insert(list(parent).index(anchor) + 1, elem)
+                anchor = elem
+                moves.append(f"{local_name(parent.tag)}: {source}[{i}] → {target}")
+    return moves
+
+
 def build_type_map():
     """Build element name → UDT type name mapping from generated JSON schemas.
 
@@ -468,7 +543,7 @@ def convert_element(elem, type_map, deprecated=None):
     return dict(result)
 
 
-def convert_xml_to_json(xml_path, type_map, deprecated=None):
+def convert_xml_to_json(xml_path, type_map, deprecated=None, migrations=None):
     """Convert a UBL XML file to a JSON object.
 
     Returns (doc_type, json_object) where doc_type is the root element's
@@ -476,10 +551,15 @@ def convert_xml_to_json(xml_path, type_map, deprecated=None):
 
     Adds UBLEntity as the first property of the root object to identify
     the governing JSON schema (the JSON equivalent of the XML namespace).
-    Deprecated elements (DocBook Section 5.2) are stripped during conversion.
+    Deprecated elements (DocBook Section 5.2) are stripped during conversion;
+    occurrences beyond a deprecated cardinality are first moved to their
+    migration target (see CARDINALITY_MIGRATIONS).
     """
     tree = ET.parse(xml_path)
     root = tree.getroot()
+    if migrations:
+        for move in apply_cardinality_migrations(root, migrations):
+            print(f"  MOVE:  {Path(xml_path).name}: {move}")
     doc_type = local_name(root.tag)
     json_obj = convert_element(root, type_map, deprecated)
 
@@ -668,6 +748,8 @@ def main():
     deprecated = build_deprecated_set()
     dep_count = sum(len(v) for v in deprecated.values())
     print(f"  Loaded {dep_count} deprecated elements across {len(deprecated)} parent types")
+    migrations = build_cardinality_migrations()
+    print(f"  Loaded cardinality migrations for {len(migrations)} element names")
 
     # Ensure output directory exists
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -714,7 +796,8 @@ def main():
                 skipped += 1
                 continue
         try:
-            doc_type, json_obj = convert_xml_to_json(xml_path, type_map, deprecated)
+            doc_type, json_obj = convert_xml_to_json(xml_path, type_map, deprecated,
+                                                     migrations)
         except Exception as e:
             print(f"  ERROR: {xml_path.name}: {e}")
             errors += 1

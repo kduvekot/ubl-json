@@ -14,6 +14,18 @@ Should the UBL JSON schemas include deprecated elements from UBL 2.5 for backwar
 
 ## Current state of our schemas
 
+> **Update (December 2026):** superseded. The generator now reads the UBL 2.5
+> endorsed model (`gc/UBL-Endorsed-Entities-2.5.gc`), which the UBL build
+> derives from the full model by removing everything with endorsed
+> cardinality 0 and applying the endorsed cardinalities. Deprecated document
+> types, elements and cardinalities are therefore no longer in the generated
+> schemas. The XML-example converter strips deprecated elements and moves
+> occurrences beyond the endorsed cardinality of `Party.PartyName` /
+> `Party.PartyIdentification` to `TradePartyName` /
+> `AdditionalPartyIdentification`, as the UBL endorsed-cardinality rationale
+> prescribes. The tables below describe the situation at the time of the WD01
+> review.
+
 Our generator (`generate_json_schemas.py`) does not read the `DeprecatedDefinition` column from the GC file. All deprecated content is present in our generated schemas.
 
 ## Deprecated document types (6)
