@@ -15,17 +15,15 @@
   },
   "BuyerCustomerParty": {
     "Party": {
-      "PartyIdentification": [
-        {
-          "ID": {
-            "value": "7300070011115",
-            "schemeID": "9:GLN"
-          }
-        },
-        {
-          "ID": "PartyID123"
+      "PartyIdentification": {
+        "ID": {
+          "value": "7300070011115",
+          "schemeID": "9:GLN"
         }
-      ],
+      },
+      "AdditionalPartyIdentification": {
+        "ID": "PartyID123"
+      },
       "PartyName": {
         "Name": "Johnssons byggvaror"
       }

@@ -29,8 +29,6 @@
   "https://docs.oasis-open.org/ubl/2/json/schemas/UBL-DigitalCapability-2": "maindoc/UBL-DigitalCapability-2.5.json",
   "https://docs.oasis-open.org/ubl/2/json/schemas/UBL-DocumentStatus-2": "maindoc/UBL-DocumentStatus-2.5.json",
   "https://docs.oasis-open.org/ubl/2/json/schemas/UBL-DocumentStatusRequest-2": "maindoc/UBL-DocumentStatusRequest-2.5.json",
-  "https://docs.oasis-open.org/ubl/2/json/schemas/UBL-Enquiry-2": "maindoc/UBL-Enquiry-2.5.json",
-  "https://docs.oasis-open.org/ubl/2/json/schemas/UBL-EnquiryResponse-2": "maindoc/UBL-EnquiryResponse-2.5.json",
   "https://docs.oasis-open.org/ubl/2/json/schemas/UBL-ExceptionCriteria-2": "maindoc/UBL-ExceptionCriteria-2.5.json",
   "https://docs.oasis-open.org/ubl/2/json/schemas/UBL-ExceptionNotification-2": "maindoc/UBL-ExceptionNotification-2.5.json",
   "https://docs.oasis-open.org/ubl/2/json/schemas/UBL-ExportCustomsDeclaration-2": "maindoc/UBL-ExportCustomsDeclaration-2.5.json",

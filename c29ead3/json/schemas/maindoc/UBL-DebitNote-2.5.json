@@ -330,20 +330,6 @@
     "TaxRepresentativeParty": {
       "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/PartyType"
     },
-    "PrepaidPayment": {
-      "oneOf": [
-        {
-          "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/PaymentType"
-        },
-        {
-          "type": "array",
-          "items": {
-            "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/PaymentType"
-          },
-          "minItems": 1
-        }
-      ]
-    },
     "AllowanceCharge": {
       "oneOf": [
         {
@@ -454,9 +440,6 @@
         }
       ]
     },
-    "RequestedMonetaryTotal": {
-      "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/MonetaryTotalType"
-    },
     "LegalMonetaryTotal": {
       "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/MonetaryTotalType"
     },
@@ -494,6 +477,7 @@
     "ID",
     "IssueDate",
     "AccountingSupplierParty",
+    "LegalMonetaryTotal",
     "DebitNoteLine"
   ],
   "additionalProperties": false,

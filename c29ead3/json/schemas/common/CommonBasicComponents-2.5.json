@@ -612,9 +612,6 @@
     "CoordinateSystemCode": {
       "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/QualifiedDataTypes-2#/$defs/CodeType"
     },
-    "CopyIndicator": {
-      "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/QualifiedDataTypes-2#/$defs/IndicatorType"
-    },
     "CopyQualityTypeCode": {
       "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/QualifiedDataTypes-2#/$defs/CodeType"
     },
@@ -1481,12 +1478,6 @@
     },
     "LatestProposalAcceptanceDate": {
       "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/QualifiedDataTypes-2#/$defs/DateType"
-    },
-    "LatestReplyDate": {
-      "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/QualifiedDataTypes-2#/$defs/DateType"
-    },
-    "LatestReplyTime": {
-      "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/QualifiedDataTypes-2#/$defs/TimeType"
     },
     "LatestSecurityClearanceDate": {
       "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/QualifiedDataTypes-2#/$defs/DateType"

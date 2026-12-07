@@ -9,14 +9,12 @@
   "SenderParty": {
     "WebsiteURI": "https://www.oasis-open.org",
     "LogoReferenceID": "https://www.oasis-open.org/sites/www.oasis-open.org/files/logo.png",
-    "PartyName": [
-      {
-        "Name": "OASIS"
-      },
-      {
-        "Name": "Organization for the Advancement of Structured Information Standards"
-      }
-    ],
+    "PartyName": {
+      "Name": "OASIS"
+    },
+    "TradePartyName": {
+      "Name": "Organization for the Advancement of Structured Information Standards"
+    },
     "PostalAddress": {
       "StreetName": "Corporate Drive Suite 150",
       "BuildingNumber": "35",

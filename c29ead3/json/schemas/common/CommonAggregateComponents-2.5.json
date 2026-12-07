@@ -12784,18 +12784,7 @@
           ]
         },
         "PartyIdentification": {
-          "oneOf": [
-            {
-              "$ref": "#/$defs/PartyIdentificationType"
-            },
-            {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/PartyIdentificationType"
-              },
-              "minItems": 1
-            }
-          ]
+          "$ref": "#/$defs/PartyIdentificationType"
         },
         "AdditionalPartyIdentification": {
           "oneOf": [
@@ -12812,18 +12801,7 @@
           ]
         },
         "PartyName": {
-          "oneOf": [
-            {
-              "$ref": "#/$defs/PartyNameType"
-            },
-            {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/PartyNameType"
-              },
-              "minItems": 1
-            }
-          ]
+          "$ref": "#/$defs/PartyNameType"
         },
         "TradePartyName": {
           "oneOf": [
@@ -13682,18 +13660,7 @@
           "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/DurationMeasure"
         },
         "DescriptionCode": {
-          "oneOf": [
-            {
-              "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/DescriptionCode"
-            },
-            {
-              "type": "array",
-              "items": {
-                "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/DescriptionCode"
-              },
-              "minItems": 1
-            }
-          ]
+          "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/DescriptionCode"
         },
         "Description": {
           "oneOf": [
@@ -14236,18 +14203,7 @@
           "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/ElectronicOrderUsageIndicator"
         },
         "ElectronicPaymentUsageIndicator": {
-          "oneOf": [
-            {
-              "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/ElectronicPaymentUsageIndicator"
-            },
-            {
-              "type": "array",
-              "items": {
-                "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/ElectronicPaymentUsageIndicator"
-              },
-              "minItems": 1
-            }
-          ]
+          "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/ElectronicPaymentUsageIndicator"
         },
         "UBLExtensions": {
           "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonExtensionComponents-2#/$defs/UBLExtensionsType"
@@ -20719,18 +20675,7 @@
           ]
         },
         "OpenTenderEvent": {
-          "oneOf": [
-            {
-              "$ref": "#/$defs/EventType"
-            },
-            {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/EventType"
-              },
-              "minItems": 1
-            }
-          ]
+          "$ref": "#/$defs/EventType"
         },
         "AuctionTerms": {
           "$ref": "#/$defs/AuctionTermsType"

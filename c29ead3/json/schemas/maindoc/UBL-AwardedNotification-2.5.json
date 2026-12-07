@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://docs.oasis-open.org/ubl/2/json/schemas/UBL-Enquiry-2",
-  "description": "A document sent by a requestor to a responder resquesting information about a particular business process. ",
+  "$id": "https://docs.oasis-open.org/ubl/2/json/schemas/UBL-AwardedNotification-2",
+  "description": "The document used to communicate a contract award to the winner.",
   "type": "object",
   "properties": {
     "UBLEntity": {
-      "const": "https://docs.oasis-open.org/ubl/2/json/schemas/UBL-Enquiry-2",
+      "const": "https://docs.oasis-open.org/ubl/2/json/schemas/UBL-AwardedNotification-2",
       "description": "Identifies the JSON schema governing this instance."
     },
     "UBLExtensions": {
@@ -29,27 +29,89 @@
     "UUID": {
       "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/UUID"
     },
+    "ContractFolderID": {
+      "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/ContractFolderID"
+    },
     "IssueDate": {
       "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/IssueDate"
     },
     "IssueTime": {
       "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/IssueTime"
     },
-    "LatestReplyDate": {
-      "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/LatestReplyDate"
-    },
-    "LatestReplyTime": {
-      "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/LatestReplyTime"
-    },
-    "Description": {
+    "ContractName": {
       "oneOf": [
         {
-          "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/Description"
+          "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/ContractName"
         },
         {
           "type": "array",
           "items": {
-            "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/Description"
+            "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/ContractName"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "Note": {
+      "oneOf": [
+        {
+          "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/Note"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonBasicComponents-2#/$defs/Note"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "SenderParty": {
+      "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/PartyType"
+    },
+    "ReceiverParty": {
+      "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/PartyType"
+    },
+    "MinutesDocumentReference": {
+      "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/DocumentReferenceType"
+    },
+    "AdditionalDocumentReference": {
+      "oneOf": [
+        {
+          "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/DocumentReferenceType"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/DocumentReferenceType"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "TenderResult": {
+      "oneOf": [
+        {
+          "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/TenderResultType"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/TenderResultType"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "FinalFinancialGuarantee": {
+      "oneOf": [
+        {
+          "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/FinancialGuaranteeType"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/FinancialGuaranteeType"
           },
           "minItems": 1
         }
@@ -68,49 +130,17 @@
           "minItems": 1
         }
       ]
-    },
-    "RequestorParty": {
-      "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/PartyType"
-    },
-    "ResponderParty": {
-      "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/PartyType"
-    },
-    "AdditionalDocumentReference": {
-      "oneOf": [
-        {
-          "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/DocumentReferenceType"
-        },
-        {
-          "type": "array",
-          "items": {
-            "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/DocumentReferenceType"
-          },
-          "minItems": 1
-        }
-      ]
-    },
-    "Attachment": {
-      "oneOf": [
-        {
-          "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/AttachmentType"
-        },
-        {
-          "type": "array",
-          "items": {
-            "$ref": "https://docs.oasis-open.org/ubl/2/json/schemas/CommonAggregateComponents-2#/$defs/AttachmentType"
-          },
-          "minItems": 1
-        }
-      ]
     }
   },
   "required": [
     "UBLEntity",
+    "ContractFolderID",
     "IssueDate",
-    "RequestorParty",
-    "ResponderParty"
+    "SenderParty",
+    "ReceiverParty",
+    "TenderResult"
   ],
   "additionalProperties": false,
   "minProperties": 1,
-  "title": "Enquiry. Details"
+  "title": "Awarded Notification. Details"
 }
