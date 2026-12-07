@@ -69,8 +69,8 @@ def load_all_json(root):
 # ── Unit tests for parse/build ───────────────────────────────────────────
 
 def test_parse_gc_file():
-    """Parse the main GC file and verify row count and structure."""
-    gc_path = GC_DIR / "UBL-Entities-2.5.gc"
+    """Parse the endorsed GC file (generator input) and verify row count and structure."""
+    gc_path = GC_DIR / "UBL-Endorsed-Entities-2.5.gc"
     if not gc_path.exists():
         return {"skipped": True, "reason": "GC file not found"}
     rows = parse_gc_file(gc_path)
@@ -88,7 +88,7 @@ def test_parse_gc_file():
 
 def test_build_registry():
     """Build registry and verify model/ABIE counts."""
-    gc_path = GC_DIR / "UBL-Entities-2.5.gc"
+    gc_path = GC_DIR / "UBL-Endorsed-Entities-2.5.gc"
     if not gc_path.exists():
         return {"skipped": True, "reason": "GC file not found"}
     rows = parse_gc_file(gc_path)
@@ -119,7 +119,7 @@ def test_constants():
 
 def _build_full_registry():
     """Parse all GC files and build the combined registry."""
-    main_rows = parse_gc_file(GC_DIR / "UBL-Entities-2.5.gc")
+    main_rows = parse_gc_file(GC_DIR / "UBL-Endorsed-Entities-2.5.gc")
     sig_rows = parse_gc_file(GC_DIR / "UBL-Signature-Entities-2.5.gc")
     ext_rows = parse_gc_file(GC_DIR / "UBL-Extension-Entities-2.5.gc")
     all_rows = main_rows + sig_rows + ext_rows

@@ -142,7 +142,10 @@ def build_registry(rows):
     # First pass: collect all rows by model and object class
     model_data = defaultdict(lambda: {'abies': {}, 'children': defaultdict(list)})
 
-    deprecated_count = 0
+    # Deprecated constructs (DocBook Section 5.2) are not filtered here: the
+    # input is the UBL 2.5 *endorsed* model (UBL-Endorsed-Entities-2.5.gc),
+    # in which the UBL build (gc2endorsed.xsl) has already removed every row
+    # with endorsed cardinality 0 and applied the endorsed cardinalities.
 
     for row in rows:
         model_name = row.get('ModelName')
@@ -150,13 +153,6 @@ def build_registry(rows):
         object_class = row.get('ObjectClass')
 
         if not model_name:
-            continue
-
-        # DocBook Section 5.2: "deprecated elements defined in UBL 2.5 are
-        # not included in the normative JSON Schemas."
-        definition = row.get('Definition', '')
-        if definition.startswith('(Deprecated)'):
-            deprecated_count += 1
             continue
 
         # Use ComponentName if available, fall back to UBLName (for signature/extension)
@@ -198,9 +194,6 @@ def build_registry(rows):
 
     # Convert defaultdict to regular dict
     registry['models'] = dict(registry['models'])
-
-    if deprecated_count:
-        print(f"  Skipped {deprecated_count} deprecated elements (DocBook Section 5.2)")
 
     return registry
 
@@ -1221,8 +1214,9 @@ def main():
 
     # Step 1: Parse GC files
     print("Step 1: Parsing GC files...")
-    main_rows = parse_gc_file(gc_dir / 'UBL-Entities-2.5.gc')
-    print(f"  Parsed gc/UBL-Entities-2.5.gc... {len(main_rows)} rows")
+    # The endorsed model: UBL 2.5 without deprecated constructs (Section 5.2)
+    main_rows = parse_gc_file(gc_dir / 'UBL-Endorsed-Entities-2.5.gc')
+    print(f"  Parsed gc/UBL-Endorsed-Entities-2.5.gc... {len(main_rows)} rows")
 
     sig_rows = parse_gc_file(gc_dir / 'UBL-Signature-Entities-2.5.gc')
     print(f"  Parsed gc/UBL-Signature-Entities-2.5.gc... {len(sig_rows)} rows")

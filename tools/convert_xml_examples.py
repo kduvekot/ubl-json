@@ -72,12 +72,13 @@ def local_name(tag):
 
 
 def build_deprecated_set():
-    """Build a mapping of deprecated elements from the UBL Entities GC file.
+    """Build a mapping of deprecated elements from the UBL GC files.
 
     DocBook Section 5.2: deprecated elements shall not appear in JSON instances.
-    This parses the GC to identify which child elements are deprecated within
-    each parent ABIE type, so the converter can strip them during XML→JSON
-    conversion.
+    A child element is deprecated when it is in the full model
+    (UBL-Entities-2.5.gc) but absent from the endorsed model
+    (UBL-Endorsed-Entities-2.5.gc) that the JSON schemas are generated from.
+    The converter strips these during XML→JSON conversion.
 
     Also builds an element-name → ABIE-type mapping from ASBIEs so that
     elements like SenderParty (of type Party) inherit Party's deprecated
@@ -110,10 +111,21 @@ def build_deprecated_set():
         if vals:
             all_rows.append(vals)
 
+    # A BBIE/ASBIE is deprecated when it is in the full model but not in the
+    # endorsed model (the UBL build removes rows with endorsed cardinality 0).
+    endorsed_path = GC_DIR / "UBL-Endorsed-Entities-2.5.gc"
+    endorsed_keys = set()
+    escl = ET.parse(endorsed_path).getroot().find('SimpleCodeList')
+    for row in escl.findall('Row'):
+        vals = {v.get('ColumnRef'): v.findtext('SimpleValue')
+                for v in row.findall('Value')}
+        endorsed_keys.add((vals.get('ModelName'), vals.get('DictionaryEntryName')))
+
     # Build deprecated set by ABIE type name
     deprecated_by_type = {}  # ABIE_type → {child_names}
     for vals in all_rows:
-        if not vals.get('Definition', '').startswith('(Deprecated)'):
+        key = (vals.get('ModelName'), vals.get('DictionaryEntryName'))
+        if key in endorsed_keys:
             continue
         comp_type = vals.get('ComponentType')
         if comp_type in ('BBIE', 'ASBIE'):
