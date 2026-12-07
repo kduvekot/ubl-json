@@ -171,6 +171,13 @@ CARDINALITY_MIGRATIONS = {
     },
 }
 
+# Per-example exceptions to "the first occurrence stays": which occurrence
+# (1-based) stays, keyed by (XML file stem, parent element, source element).
+CARDINALITY_MIGRATION_KEEP = {
+    # The full name is the party name; "OASIS" is the short (trade) name.
+    ("UBL-BusinessCard-2.2-Example", "SenderParty", "PartyName"): 2,
+}
+
 
 def build_cardinality_migrations():
     """Map each element name to its migrations (CARDINALITY_MIGRATIONS).
@@ -197,12 +204,13 @@ def build_cardinality_migrations():
     return migrations
 
 
-def apply_cardinality_migrations(root, migrations):
+def apply_cardinality_migrations(root, migrations, keep=None):
     """Move occurrences beyond the endorsed cardinality to their target element.
 
-    Works on the XML tree before conversion: the 2nd and later occurrences
-    of e.g. PartyName are renamed to TradePartyName and placed after any
-    existing TradePartyName (or after the PartyName that stays).
+    Works on the XML tree before conversion: all but one occurrence of e.g.
+    PartyName are renamed to TradePartyName and placed after any existing
+    TradePartyName (or after the PartyName that stays). The first occurrence
+    stays, unless *keep* maps (parent, source) to another 1-based position.
 
     Returns:
         list of "Parent: Source[n] → Target" strings, one per moved element
@@ -216,10 +224,12 @@ def apply_cardinality_migrations(root, migrations):
             matches = [c for c in parent if local_name(c.tag) == source]
             if len(matches) <= 1:
                 continue
-            extra = matches[1:]
+            stay = (keep or {}).get((local_name(parent.tag), source), 1)
+            kept = matches[stay - 1]
+            extra = [(i, c) for i, c in enumerate(matches, start=1) if c is not kept]
             existing = [c for c in parent if local_name(c.tag) == target]
-            anchor = existing[-1] if existing else matches[0]
-            for i, elem in enumerate(extra, start=2):
+            anchor = existing[-1] if existing else kept
+            for i, elem in extra:
                 ns = elem.tag[:elem.tag.index('}') + 1] if elem.tag.startswith('{') else ''
                 parent.remove(elem)
                 elem.tag = ns + target
@@ -558,7 +568,9 @@ def convert_xml_to_json(xml_path, type_map, deprecated=None, migrations=None):
     tree = ET.parse(xml_path)
     root = tree.getroot()
     if migrations:
-        for move in apply_cardinality_migrations(root, migrations):
+        keep = {(parent, source): n for (stem, parent, source), n
+                in CARDINALITY_MIGRATION_KEEP.items() if stem == Path(xml_path).stem}
+        for move in apply_cardinality_migrations(root, migrations, keep):
             print(f"  MOVE:  {Path(xml_path).name}: {move}")
     doc_type = local_name(root.tag)
     json_obj = convert_element(root, type_map, deprecated)
