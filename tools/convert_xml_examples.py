@@ -161,21 +161,18 @@ def build_deprecated_set():
 #   Party. Party Identification (0..n -> 0..1): "A Party should have a single
 #     preferred identifier at most. Use AdditionalPartyIdentification for any
 #     additional party identifiers."
-# The first occurrence stays; further occurrences move to the target, which
-# has the same structure (TradePartyName: PartyName, AdditionalPartyIdentification:
-# PartyIdentification).
+# One occurrence stays; the others move to the target, which has the same
+# structure (TradePartyName: PartyName, AdditionalPartyIdentification:
+# PartyIdentification). Which one stays:
+#   "longest" — the occurrence with the most text: the full name is the party
+#               name, shorter ones (abbreviations, trade names) move
+#   "first"   — document order: the first identifier is taken as the
+#               preferred one (length says nothing about preference)
 CARDINALITY_MIGRATIONS = {
     "Party": {
-        "PartyName": "TradePartyName",
-        "PartyIdentification": "AdditionalPartyIdentification",
+        "PartyName": ("TradePartyName", "longest"),
+        "PartyIdentification": ("AdditionalPartyIdentification", "first"),
     },
-}
-
-# Per-example exceptions to "the first occurrence stays": which occurrence
-# (1-based) stays, keyed by (XML file stem, parent element, source element).
-CARDINALITY_MIGRATION_KEEP = {
-    # The full name is the party name; "OASIS" is the short (trade) name.
-    ("UBL-BusinessCard-2.2-Example", "SenderParty", "PartyName"): 2,
 }
 
 
@@ -187,7 +184,7 @@ def build_cardinality_migrations():
     BuyerCustomerParty/Party → Party).
 
     Returns:
-        dict mapping element name → {source child name: target child name}
+        dict mapping element name → {source child name: (target, which stays)}
     """
     migrations = {abie: dict(rules) for abie, rules in CARDINALITY_MIGRATIONS.items()}
     gc_path = GC_DIR / "UBL-Endorsed-Entities-2.5.gc"
@@ -204,13 +201,18 @@ def build_cardinality_migrations():
     return migrations
 
 
-def apply_cardinality_migrations(root, migrations, keep=None):
+def _text_length(elem):
+    return len(" ".join(t.strip() for t in elem.itertext() if t.strip()))
+
+
+def apply_cardinality_migrations(root, migrations):
     """Move occurrences beyond the endorsed cardinality to their target element.
 
     Works on the XML tree before conversion: all but one occurrence of e.g.
     PartyName are renamed to TradePartyName and placed after any existing
-    TradePartyName (or after the PartyName that stays). The first occurrence
-    stays, unless *keep* maps (parent, source) to another 1-based position.
+    TradePartyName (or after the PartyName that stays). Which occurrence
+    stays is set per element in CARDINALITY_MIGRATIONS ("first" or
+    "longest"; on equal length the first of them stays).
 
     Returns:
         list of "Parent: Source[n] → Target" strings, one per moved element
@@ -220,12 +222,11 @@ def apply_cardinality_migrations(root, migrations, keep=None):
         rules = migrations.get(local_name(parent.tag))
         if not rules:
             continue
-        for source, target in rules.items():
+        for source, (target, which) in rules.items():
             matches = [c for c in parent if local_name(c.tag) == source]
             if len(matches) <= 1:
                 continue
-            stay = (keep or {}).get((local_name(parent.tag), source), 1)
-            kept = matches[stay - 1]
+            kept = max(matches, key=_text_length) if which == "longest" else matches[0]
             extra = [(i, c) for i, c in enumerate(matches, start=1) if c is not kept]
             existing = [c for c in parent if local_name(c.tag) == target]
             anchor = existing[-1] if existing else kept
@@ -568,9 +569,7 @@ def convert_xml_to_json(xml_path, type_map, deprecated=None, migrations=None):
     tree = ET.parse(xml_path)
     root = tree.getroot()
     if migrations:
-        keep = {(parent, source): n for (stem, parent, source), n
-                in CARDINALITY_MIGRATION_KEEP.items() if stem == Path(xml_path).stem}
-        for move in apply_cardinality_migrations(root, migrations, keep):
+        for move in apply_cardinality_migrations(root, migrations):
             print(f"  MOVE:  {Path(xml_path).name}: {move}")
     doc_type = local_name(root.tag)
     json_obj = convert_element(root, type_map, deprecated)
