@@ -31,7 +31,7 @@ from tools.convert_to_docbook import (
 )
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
-DOCX_PATH = BASE_DIR / "source" / "UBL_2.5_JSON_Syntax_Binding_version_1.0_WD01.docx"
+DOCX_PATH = BASE_DIR / "source" / "UBL_2.5_JSON_Syntax_Binding_version_1.0_WD01_clean.docx"
 EXISTING_XML = BASE_DIR / "UBL-json.xml"
 
 

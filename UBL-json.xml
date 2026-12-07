@@ -6,7 +6,7 @@
   <!ENTITY spec-version "1.0">
   <!ENTITY stage "csd01">
   <!ENTITY standard "Committee Specification Draft 01">
-  <!ENTITY pubdate "20 February 2026">
+  <!ENTITY pubdate "07 December 2026">
   <!ENTITY title "UBL 2.5 JSON Syntax Binding Version 1.0">
   <!ENTITY this-loc "https://docs.oasis-open.org/ubl/csd01-UBL-2.5-JSON-1.0">
   <!ENTITY latest-loc "https://docs.oasis-open.org/ubl">
@@ -50,7 +50,7 @@
     <legalnotice role="related">
       <title>Related work</title>
       <para>This document is related to:</para>
-      <para>Universal Business Language Version 2.5. Edited by Kenneth Bengtsson. 12 August 2026. OASIS Standard. https://docs.oasis-open.org/ubl/os-UBL-2.5/UBL-2.5.html. Latest stage: https://docs.oasis-open.org/ubl/UBL-2.5.html.</para>
+      <para>Universal Business Language Version 2.5. Edited by Kenneth Bengtsson. 12 August 2026. OASIS Standard. https://docs.oasis-open.org/ubl/UBL-2.5.html.</para>
     </legalnotice>
     <abstract>
       <para>&abstract-text;</para>
@@ -165,9 +165,9 @@
     <section id="S-ELEMENT-DEPRECATION">
       <title>Element deprecation</title>
       <para>UBL 2.5 <emphasis role="bold">[UBL]</emphasis> introduces the concept of deprecated elements within the UBL Semantic Library. Deprecated elements remain valid in the XML syntax binding and are preserved to maintain backward compatibility across minor revisions of UBL 2.x.</para>
-      <para>In this JSON syntax binding, deprecated elements defined in UBL 2.5 are not included in the normative JSON Schemas. JSON instances conformant to this specification therefore shall not contain elements that are marked as deprecated in UBL 2.5.</para>
+      <para>In this JSON syntax binding, no artefact defined as deprecated in UBL 2.5 is carried forward in the normative JSON Schemas. This applies to deprecated elements, deprecated cardinalities, deprecated semantic definitions, and any other construct marked as deprecated in the UBL Semantic Library. The normative JSON Schemas reflect only the current (non-deprecated) form of the Semantic Library. JSON instances conformant to this specification shall therefore not contain elements marked as deprecated in UBL 2.5, nor may they rely on cardinalities, definitions, or other constructs that have been superseded under the UBL deprecation policy.</para>
       <para>This design decision reflects the fact that this is the first release of the UBL JSON binding and does not have backward compatibility constraints across prior JSON minor versions.</para>
-      <para>Implementers should be aware that automated XML-to-JSON transformation of UBL instances may not be possible where deprecated elements are present in the XML source. In such cases, transformation rules or migration logic must be applied in accordance with the guidance provided for deprecated elements in the UBL 2.5 Semantic Library.</para>
+      <para>Implementers should be aware that automated XML-to-JSON transformation of UBL instances may not be possible where deprecated constructs are present in the XML source. In such cases, transformation rules or migration logic must be applied in accordance with the guidance provided for deprecated constructs in the UBL 2.5 Semantic Library. This divergence between the XML and JSON bindings is expected to be resolved in the next major release of UBL, in which the UBL Technical Committee intends to remove deprecated constructs from the Semantic Library, bringing both bindings into full alignment.</para>
     </section>
   </section>
 
@@ -187,7 +187,10 @@
       <para>This design enables UBL to be employed in API-driven integrations. For example:</para>
       <itemizedlist>
         <listitem>
-          <para>A <literal moreinfo="none">Party</literal> ABIE may be exposed through endpoints such as <literal moreinfo="none">GET /party/{id}</literal> or <literal moreinfo="none">PUT /party/{id}</literal>.</para>
+          <para>A <literal moreinfo="none">Consignment</literal> ABIE may be exposed through endpoints such as <literal moreinfo="none">GET /consignement/{id}</literal> or <literal moreinfo="none">PUT /consignment/{id}</literal>.</para>
+        </listitem>
+        <listitem>
+          <para>An InvoiceLine ABIE may be retrieved as a sub-resource of an Invoice document through endpoints such as GET /invoice/{id}/invoiceLine/{lineId}.</para>
         </listitem>
         <listitem>
           <para>An <literal moreinfo="none">Address</literal> ABIE may be returned in response to a geolocation lookup.</para>
@@ -723,7 +726,7 @@ https://docs.oasis-open.org/ubl/json/jws/enveloped]]></programlisting>
       </bibliomixed>
       <bibliomixed id="BIB-UBL">
         <abbrev>UBL</abbrev>
-        Universal Business Language Version 2.5, OASIS Standard, August 2026. [Online]. Available: <ulink url="https://docs.oasis-open.org/ubl/os-UBL-2.5/UBL-2.5.html">https://docs.oasis-open.org/ubl/os-UBL-2.5/UBL-2.5.html</ulink>
+        Universal Business Language Version 2.5, OASIS Standard, August 2026. [Online]. Available: <ulink url="https://docs.oasis-open.org/ubl/UBL-2.5.html">https://docs.oasis-open.org/ubl/UBL-2.5.html</ulink>
       </bibliomixed>
       <bibliomixed id="BIB-RFC8259">
         <abbrev>RFC8259</abbrev>
@@ -753,10 +756,6 @@ https://docs.oasis-open.org/ubl/json/jws/enveloped]]></programlisting>
       <bibliomixed id="BIB-CCTS">
         <abbrev>CCTS</abbrev>
         Core Components Technical Specification, Version 2.01, UN/CEFACT. [Online]. Available: <ulink url="https://unece.org/trade/uncefact/ccts">https://unece.org/trade/uncefact/ccts</ulink>
-      </bibliomixed>
-      <bibliomixed id="BIB-BDNDR">
-        <abbrev>BDNDR</abbrev>
-        Business Document Naming and Design Rules, Version 1.0. OASIS UBL. [Online]. Available: <ulink url="https://docs.oasis-open.org/ubl/Business-Document-NDR/v1.0/csprd01/Business-Document-NDR-v1.0-csprd01.html">https://docs.oasis-open.org/ubl/Business-Document-NDR/v1.0/csprd01/Business-Document-NDR-v1.0-csprd01.html</ulink>
       </bibliomixed>
       <bibliomixed id="BIB-ISO-4217">
         <abbrev>ISO 4217</abbrev>
@@ -3298,6 +3297,7 @@ https://docs.oasis-open.org/ubl/json/jws/enveloped]]></programlisting>
       <para>Ole Madsen, Danish Business Authority</para>
       <para>Marc Malone, IBM</para>
       <para>Natalie Muric, Publications Office of the European Union</para>
+      <para>Andreea Pasare, Publications Office of the European Union</para>
       <para>Amit Saini, Individual</para>
       <para>Svante Schubert, Individual</para>
       <para>Dragos Stoica, Publications Office of the European Union</para>
