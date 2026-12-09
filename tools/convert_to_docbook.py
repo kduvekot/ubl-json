@@ -19,6 +19,13 @@ R = f"{{{RNS}}}"
 DOCX_PATH = "source/UBL_2.5_JSON_Syntax_Binding_version_1.0_WD01_clean.docx"
 OUTPUT_PATH = "UBL-json.xml"
 
+# Word source errata in running text, corrected during conversion.
+# Safe when the .docx is corrected: the wrong text then no longer occurs.
+TEXT_ERRATA = {
+    # REST example in "Use of ABIEs as standalone payloads" (post-Ottawa WD01)
+    "/consignement/": "/consignment/",
+}
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -389,7 +396,10 @@ def render_inline(items):
         else:
             # Replace tabs with spaces for inline text (tabs are structural
             # separators in the .docx, not meaningful in DocBook inline content)
-            text = xml_escape(item["text"].replace("\t", " "))
+            text = item["text"].replace("\t", " ")
+            for wrong, right in TEXT_ERRATA.items():
+                text = text.replace(wrong, right)
+            text = xml_escape(text)
             if item.get("monospace"):
                 parts.append(f'<literal moreinfo="none">{text}</literal>')
             elif item["bold"] and item["italic"]:
