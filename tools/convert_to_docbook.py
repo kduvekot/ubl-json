@@ -22,8 +22,22 @@ OUTPUT_PATH = "UBL-json.xml"
 # Word source errata in running text, corrected during conversion.
 # Safe when the .docx is corrected: the wrong text then no longer occurs.
 TEXT_ERRATA = {
-    # REST example in "Use of ABIEs as standalone payloads" (post-Ottawa WD01)
-    "/consignement/": "/consignment/",
+    # REST examples in "Use of ABIEs as standalone payloads" (post-Ottawa
+    # WD01): fix the /consignement/ typo, and use the JSON property names as
+    # path segments (Consignment, Invoice, InvoiceLine), as in the schemas.
+    "/consignement/{id}": "/Consignment/{id}",
+    "/consignment/{id}": "/Consignment/{id}",
+}
+
+# Word source errata that need markup (e.g. a missing code style), applied
+# to the generated DocBook. Same safety rule: no-op once the .docx is fixed.
+XML_ERRATA = {
+    "<para>An InvoiceLine ABIE may be retrieved as a sub-resource of an Invoice "
+    "document through endpoints such as GET /invoice/{id}/invoiceLine/{lineId}.</para>":
+    '<para>An <literal moreinfo="none">InvoiceLine</literal> ABIE may be retrieved '
+    'as a sub-resource of an <literal moreinfo="none">Invoice</literal> document '
+    'through endpoints such as <literal moreinfo="none">GET '
+    '/Invoice/{id}/InvoiceLine/{lineId}</literal>.</para>',
 }
 
 # ---------------------------------------------------------------------------
@@ -1159,6 +1173,8 @@ def convert(docx_path=DOCX_PATH, output_path=OUTPUT_PATH):
 
     # Write output
     output = "\n".join(xml_lines) + "\n"
+    for wrong, right in XML_ERRATA.items():
+        output = output.replace(wrong, right)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(output)
 

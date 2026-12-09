@@ -187,10 +187,10 @@
       <para>This design enables UBL to be employed in API-driven integrations. For example:</para>
       <itemizedlist>
         <listitem>
-          <para>A <literal moreinfo="none">Consignment</literal> ABIE may be exposed through endpoints such as <literal moreinfo="none">GET /consignment/{id}</literal> or <literal moreinfo="none">PUT /consignment/{id}</literal>.</para>
+          <para>A <literal moreinfo="none">Consignment</literal> ABIE may be exposed through endpoints such as <literal moreinfo="none">GET /Consignment/{id}</literal> or <literal moreinfo="none">PUT /Consignment/{id}</literal>.</para>
         </listitem>
         <listitem>
-          <para>An InvoiceLine ABIE may be retrieved as a sub-resource of an Invoice document through endpoints such as GET /invoice/{id}/invoiceLine/{lineId}.</para>
+          <para>An <literal moreinfo="none">InvoiceLine</literal> ABIE may be retrieved as a sub-resource of an <literal moreinfo="none">Invoice</literal> document through endpoints such as <literal moreinfo="none">GET /Invoice/{id}/InvoiceLine/{lineId}</literal>.</para>
         </listitem>
         <listitem>
           <para>An <literal moreinfo="none">Address</literal> ABIE may be returned in response to a geolocation lookup.</para>
